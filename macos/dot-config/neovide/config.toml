@@ -1,5 +1,5 @@
 frame = "transparent"
 [font]
-normal = ["MonoLisa Variable"]
+normal = ["MonoLisaCode", "MonoLisaCode Nerd Font"]
 size = 14.0
 

@@ -12,7 +12,7 @@ keybind = ctrl+shift+t=new_tab
 
 window-colorspace = display-p3
 window-vsync = true
-background-opacity = 0.75
-background-blur = macos-glass-clear
+background-opacity = 0.7
+background-blur = macos-glass-regular
 macos-titlebar-style = hidden
 custom-shader = shaders/cursor_wrap.glsl
