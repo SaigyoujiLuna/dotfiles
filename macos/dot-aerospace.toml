@@ -102,7 +102,7 @@ outer.right = 15
 # '''
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#layout
-alt-t = 'exec-and-forget open -na Ghostty --args --quit-after-last-window-closed=true'
+alt-t = '''exec-and-forget osascript -e 'if application "Ghostty" is running then' -e 'tell application "Ghostty" to new window' -e 'else' -e 'tell application "Ghostty" to activate' -e 'end if' '''
 alt-d = 'exec-and-forget open -a Apps'
 
 alt-slash = 'layout tiles horizontal vertical'
