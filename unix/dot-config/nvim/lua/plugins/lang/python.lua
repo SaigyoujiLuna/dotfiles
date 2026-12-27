@@ -9,7 +9,6 @@ require("venv-selector").setup({
 })
 
 vim.lsp.config("ruff", {
-  enabled = true,
   cmd_env = { RUFF_TRACE = "messages" },
   init_options = {
     settings = {
@@ -26,3 +25,4 @@ end)
 vim.lsp.config("basedpyright", {
   enabled = true,
 })
+vim.lsp.enable({ "ruff", "basedpyright" })
