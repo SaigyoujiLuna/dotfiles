@@ -12,6 +12,7 @@ This is my personal dotfiles configuration, compatible with both Arch Linux and 
 * MacOS Specific
     * aerospace
 * Linux Specific
+    * hyprland
     * electron wayland integration
     * zsh config(If you want, also can used in MacOS)
 
