@@ -8,7 +8,7 @@ mouse-hide-while-typing = true
 window-padding-x = 12
 keybind = ctrl+shift+t=new_tab
 
-alpha-blending = native
+# alpha-blending = native
 background-opacity = 0.75
 background-blur = true
 
