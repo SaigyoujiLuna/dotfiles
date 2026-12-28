@@ -1,20 +1,30 @@
-if vim.g.vscode or vim.uv.os_uname().sysname ~= "Darwin" then
+if vim.g.vscode or YukiVim.is_macos() then
   return
 end
 
 require("xcodebuild").setup({})
 
-if vim.uv.os_uname().sysname == "Darwin" then
-  vim.lsp.config("sourcekit", {
-    rootdir = function(_, callback)
-      callback(
-        require("lspconfig.util").root_pattern("Package.swift")(vim.fn.getcwd())
-          or vim.fs.dirname(vim.fs.find("git", { path = vim.fn.getcwd(), upward = true })[1])
-      )
-    end,
-    cmd = function()
-      return { vim.trim(vim.fn.system("xcrun -f sourcekit-lsp")) }
-    end,
-  })
-  vim.lsp.enable("sourcekit", true)
-end
+vim.filetype.add({
+  extension = {
+    m = "objc",
+    mm = "objcpp",
+  },
+})
+
+vim.lsp.config("sourcekit", {
+  cmd = { "xcrun", "sourcekit-lsp" },
+  root_dir = function(bufnr, on_dir)
+    local fname = vim.api.nvim_buf_get_name(bufnr)
+    local root = vim.fs.root(bufnr, {
+      "buildServer.json",
+      "compile_commands.json",
+      "Package.swift",
+      function(name)
+        return name:match("%.xcodeproj$") ~= nil or name:match("%.xcworkspace$") ~= nil
+      end,
+      ".git",
+    })
+    on_dir(root or (fname ~= "" and vim.fs.dirname(fname) or vim.fn.getcwd()))
+  end,
+})
+vim.lsp.enable("sourcekit", true)

@@ -46,4 +46,8 @@ function M.augroup(name)
     return vim.api.nvim_create_augroup("yukinvim_" .. name, { clear = true })
 end
 
+function M.is_macos()
+    return vim.fn.has("macunix") == 1
+end
+
 return M

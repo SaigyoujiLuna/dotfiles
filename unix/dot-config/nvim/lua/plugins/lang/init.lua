@@ -33,6 +33,9 @@ M.config = function()
       require("plugins.lang.typescript")
       require("plugins.lang.nix")
       require("plugins.lang.kotlin")
+      if YukiVim.is_macos() then
+        require("plugins.lang.xcode")
+      end
     end,
   })
 end
