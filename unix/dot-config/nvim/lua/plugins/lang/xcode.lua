@@ -1,4 +1,4 @@
-if vim.g.vscode or YukiVim.is_macos() then
+if vim.g.vscode or not YukiVim.is_macos() then
   return
 end
 
